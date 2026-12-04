@@ -3,9 +3,20 @@ import { Edit2, Trash2 } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 
 const Blogs = () => {
-    const blogfromlocal = JSON.parse(localStorage.getItem("blogData")) || []
+    // const blogfromlocal = JSON.parse(localStorage.getItem("blogData")) || []
 
-  const [blogs, setBlogs] = useState(blogfromlocal)
+  const [blogs, setBlogs] = useState([])
+
+
+  const fetchBlogs = async()=> {
+    const response  =  await fetch ('http://localhost:8000/blog/getAll')
+    const finalResponse = await response.json()
+    setBlogs(finalResponse.data)
+  }
+
+  useEffect(()=> {
+fetchBlogs()
+  },[])
 
     const userValue = {
         name : "amosh",
@@ -274,10 +285,10 @@ else {
             />
 
             <h2>{blog.title}</h2>
-            <p>Category: {blog.category}</p>
-            <p>{blog.description}</p>
+            <p>Category: {blog.category.title}</p>
+            <p>{blog.body}</p>
             <p>Author: {blog.author}</p>
-            <p>Publish Date: {blog.publishDate}</p>
+            {/* <p>Publish Date: {blog.publishDate}</p> */}
 
           <div className="flex gap-2">
               <Edit2 onClick={()=>editBlog(blog.id,blog)} className='text-blue-400' />
