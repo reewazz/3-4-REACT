@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
 import App2 from "./App2";
 import "./Style.css";
 import Athena from "./components/Athena";
@@ -20,6 +20,9 @@ import ApiProducts from "./pages/ApiProducts";
 import Blogs from "./pages/Blogs";
 import News from "./pages/News";
 import ProductDetail from "./components/ProductDetail";
+import Login from "./pages/Login";
+import UserDashboard from "./pages/user/UserDashboard";
+import UserRoutes from "./routes/UserRoutes";
 
 function App() {
   const users = [
@@ -62,12 +65,17 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      
 
 
 
       <Routes>
-        <Route index element={<Athena />} />
+       <Route path="/" element = {<div>
+        <Navbar />
+
+            <Outlet/>
+       </div>}>
+         <Route index element={<Athena />} />
         <Route path="products" element={<ProductGrid />} />
         <Route path="athena" element={<Athena />} />
         <Route path="cards" element={<PropsShow />} />
@@ -79,10 +87,21 @@ function App() {
         <Route path="api" element={<ApiProducts />} />
         <Route path="blogs" element={<Blogs />} />
         <Route path="news" element={<News />} />
+        <Route path="login" element={<Login />} />
         <Route path="products/:id" element = {<ProductDetail/>}/>
         {/* <Route path="course/:name/:age" element={<Athena />} /> */}
         {/* <Route path="jpt" element={<h1>Jpt ko page</h1>} /> */}
         <Route path="*" element= {<h1>Page not found</h1>}/>
+       </Route>
+
+
+        <Route path="user" element = {<UserRoutes/>  } >
+
+        <Route path="profile" element = {<h1>User profile page</h1>}/>
+        <Route path="dashboard" element = {<UserDashboard/>}/>
+
+        </Route>
+
       </Routes>
       {/* <Footer /> */}
 

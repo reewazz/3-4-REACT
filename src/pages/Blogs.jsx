@@ -11,10 +11,16 @@ const Blogs = () => {
   const [categories,setCategories] = useState([])
   const [category,setCategory] = useState(null)
 
+  const token = localStorage.getItem("token") || null
+
 
   const fetchBlogs = async()=> {
     try{
-      const response  =  await axios.get('http://localhost:8000/blog/getAll')
+      const response  =  await axios.get('http://localhost:8000/blog/getAll',{
+        headers : {
+          Authorization : `Bearer ${token}`
+        }
+      })
     console.log(response,"response")
     // const finalResponse = await response.json() //this method is for fetch
     const finalResponse =  response.data //this method is for axios
