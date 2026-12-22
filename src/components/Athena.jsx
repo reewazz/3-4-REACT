@@ -1,18 +1,20 @@
-import { PasswordInput, Rating, Select, Text, TextInput } from "@mantine/core"
+import { Button, PasswordInput, Rating, Select, Text, TextInput } from "@mantine/core"
 import heroImage from "../assets/athena/temple2.png"
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { useParams } from "react-router-dom"
+import { CounterContext } from "../context/CounterContext"
 
 function Athena(){
 
 const [rating,setRating] = useState(4)
-  const {name,age} = useParams()
+
+const {count} = useContext(CounterContext)
 
     return (
         <>
-        
-This is course detail page of id : {name} and age : {age}
-    {/* <Text size="xs">Extra small text</Text>
+     
+        <Text size= "xl" ta="center">{count}</Text>
+    <Text size="xs">Extra small text</Text>
       <Text size="sm">Small text</Text>
       <Text size="md">Default text</Text>
       <Text size="lg">Large text</Text>
@@ -38,7 +40,8 @@ This is course detail page of id : {name} and age : {age}
        clearable
          searchable
     />
-    <Rating value={rating} onChange={setRating}/> */}
+    <Rating value={rating} onChange={setRating}/>
+    
     </>
     )
 }

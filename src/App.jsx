@@ -23,6 +23,7 @@ import ProductDetail from "./components/ProductDetail";
 import Login from "./pages/Login";
 import UserDashboard from "./pages/user/UserDashboard";
 import UserRoutes from "./routes/UserRoutes";
+import { useState } from "react";
 
 function App() {
   const users = [
@@ -63,6 +64,7 @@ function App() {
   const userbelow20 = users.filter((item, index) => item.age < 20);
   const abc = numbers.map((item, index) => item);
 
+  
   return (
     <>
       
@@ -72,14 +74,13 @@ function App() {
       <Routes>
        <Route path="/" element = {<div>
         <Navbar />
-
             <Outlet/>
        </div>}>
-         <Route index element={<Athena />} />
+         <Route index element={<Athena  />} />
         <Route path="products" element={<ProductGrid />} />
         <Route path="athena" element={<Athena />} />
         <Route path="cards" element={<PropsShow />} />
-        <Route path="services" element={<Athena />} />
+        <Route path="services" element={<Netflix />} />
         <Route path="netflix" element={<Netflix />} />
         <Route path="counter" element={<Counter />} />
         <Route path="state" element={<StateBasics />} />

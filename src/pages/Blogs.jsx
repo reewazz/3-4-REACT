@@ -3,6 +3,8 @@ import { Select } from '@mantine/core'
 import axios from 'axios'
 import { Edit2, Trash2 } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
+import ApiImage from '../components/ApiImage'
+import { GetRequest } from '../../http/http'
 
 const Blogs = () => {
     // const blogfromlocal = JSON.parse(localStorage.getItem("blogData")) || []
@@ -13,18 +15,12 @@ const Blogs = () => {
 
   const token = localStorage.getItem("token") || null
 
-
+console.log(blogs)
   const fetchBlogs = async()=> {
     try{
-      const response  =  await axios.get('http://localhost:8000/blog/getAll',{
-        headers : {
-          Authorization : `Bearer ${token}`
-        }
-      })
-    console.log(response,"response")
-    // const finalResponse = await response.json() //this method is for fetch
-    const finalResponse =  response.data //this method is for axios
-    setBlogs(finalResponse.data)
+      const response  =  await GetRequest("blog/getAll")
+  
+    setBlogs(response.data)
     }
     catch(err) {
       console.error(err)
@@ -339,12 +335,12 @@ else {
       <div className='grid grid-cols-4 gap-4'>
         {blogs?.map((blog) => (
           <div className='border border-gray-200 rounded-sm p-4' key={blog.id}>
-            <img
-              src={blog.image}
-              alt={blog.title}
-             
-            />
+            {/* <img
+              src={`http://localhost:8000/${blog.image}`}
+              alt={blog.title} 
+            /> */}
 
+            <ApiImage path = {blog.image}/>
             <h2>{blog.title}</h2>
             <p>Category: {blog.category.title}</p>
             <p>{blog.body}</p>

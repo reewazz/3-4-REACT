@@ -1,11 +1,12 @@
 
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import axios from 'axios'
 
 const Login = () => {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const {setUser,setToken} = useContext()
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -28,6 +29,8 @@ const Login = () => {
         "user",
         JSON.stringify(response.data.user)
       )
+
+     
 
       alert("Login successful!")
 
