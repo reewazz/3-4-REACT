@@ -19,7 +19,6 @@ console.log(blogs)
   const fetchBlogs = async()=> {
     try{
       const response  =  await GetRequest("blog/getAll")
-  
     setBlogs(response.data)
     }
     catch(err) {
@@ -60,7 +59,6 @@ localStorage.setItem("user",JSON.stringify(userValue))
 
   // Form State
   const [formData, setFormData] = useState({
-    image: '',
     title: '',
     category: '',
     description: '',
@@ -86,11 +84,20 @@ localStorage.setItem("user",JSON.stringify(userValue))
      e.preventDefault()
     if(!editingId) {
 
+   const newFormPayload = new FormData();
+
+Object.entries(formData).forEach(([key, value]) => {
+  newFormPayload.append(key, value);
+});
+
+newFormPayload.append("image", file);
+
     const newBlog = {
-      ...formData
+      ...formData,
+      image : file
     }
 
-    const res = await axios.post("http://localhost:8000/blog/create",newBlog)
+    const res = await axios.post("http://localhost:8000/blog/create",newFormPayload)
     console.log(res)
     fetchBlogs()
     // setBlogs((prev) => [...prev, newBlog])
@@ -101,8 +108,18 @@ else {
         //     item.id === editingId ? {...item,...formData} : item
         // ))
         // setBlogs(updatedData)
+
+        const newFormPayload = new FormData ()
+
+        Object.entries(formData).forEach(([key, value]) => {
+  newFormPayload.append(key, value);
+});
+
+newFormPayload.append("image", file);
+
            const newBlog = {
-      ...formData
+      ...formData,
+      image :file
     }
 
          const res = await axios.put(`http://localhost:8000/blog/update/${editingId}`,newBlog)
@@ -127,7 +144,9 @@ else {
   }
 
 
-  
+  const [file,setFile] = useState(null)
+
+  console.log(file,'image is here')
   // Delete Blog Function
   const deleteBlog = async(id) => {
     // setBlogs((prev) => prev.filter((blog) => blog.id !== id))
@@ -190,15 +209,15 @@ else {
           Image URL
         </label>
         <input
-          type="url"
+          type="file"
           name="image"
           placeholder="Enter image URL"
-          value={formData.image}
-          onChange={handleChange}
+          onChange={(e)=>setFile(e.target.files[0])}
           required
           className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-3 text-gray-900 dark:text-white outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
         />
       </div>
+      
 
       {/* Blog Title */}
       <div className="flex flex-col gap-2">
