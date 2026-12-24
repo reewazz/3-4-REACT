@@ -1,12 +1,13 @@
 
 import React, { useContext, useState } from 'react'
 import axios from 'axios'
+import { AuthContext } from '../context/AuthContext'
 
 const Login = () => {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const {setUser,setToken} = useContext()
+  const {setUser,setToken} = useContext(AuthContext)
 
   const handleLogin = async (e) => {
     e.preventDefault()
