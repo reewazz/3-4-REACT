@@ -5,10 +5,11 @@ import { AuthContext } from "../src/context/AuthContext";
  
 
 const token  = localStorage.getItem("token")
+export const APIURL = import.meta.env.VITE_API_URL
 
 
  export async function GetRequest (path) {
- const response  =  await axios.get(`http://localhost:8000/${path}`,{
+ const response  =  await axios.get(`${APIURL}${path}`,{
         headers : {
           Authorization : `Bearer ${token}`
         }
