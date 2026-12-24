@@ -9,7 +9,7 @@ export const APIURL = import.meta.env.VITE_API_URL
 
 
  export async function GetRequest (path) {
- const response  =  await axios.get(`${APIURL}${path}`,{
+ const response  =  await axios.get(`${APIURL}/${path}`,{
         headers : {
           Authorization : `Bearer ${token}`
         }
